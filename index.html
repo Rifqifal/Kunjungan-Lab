@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunjungan Lab UNISKA MAB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Modal Form -->
+<div id="modalForm" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-calendar-check"></i> Formulir Kunjungan Lab</h2>
+            <span class="close" onclick="tutupForm()">&times;</span>
+        </div>
+        
+        <div class="modal-body">
+            <form action="simpan.php" method="POST" id="kunjunganForm">
+                <div class="form-group">
+                    <label for="jenis_pengaju"><i class="fas fa-user-graduate"></i> Jenis Pengaju</label>
+                    <select id="jenis_pengaju" name="jenis_pengaju" required>
+                        <option value="" disabled selected>Pilih jenis pengaju</option>
+                        <option value="mahasiswa_uniska">Mahasiswa UNISKA MAB</option>
+                        <option value="mahasiswa_umum">Mahasiswa Perguruan Tinggi Lain</option>
+                        <option value="organisasi_kampus">Organisasi Kemahasiswaan</option>
+                        <option value="peneliti">Peneliti/Dosen</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="instansi"><i class="fas fa-university"></i> Nama Perguruan Tinggi</label>
+                    <input type="text" id="instansi" name="instansi" placeholder="Contoh: UNISKA MAB, Universitas Lambung Mangkurat, dll" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nim_npm"><i class="fas fa-id-card"></i> NIM/NPM</label>
+                        <input type="text" id="nim_npm" name="nim_npm" placeholder="Nomor Induk Mahasiswa" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="program_studi"><i class="fas fa-book"></i> Program Studi</label>
+                        <input type="text" id="program_studi" name="program_studi" placeholder="Contoh: Teknik Informatika" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="penanggung_jawab"><i class="fas fa-user-tie"></i> Nama Penanggung Jawab</label>
+                    <input type="text" id="penanggung_jawab" name="penanggung_jawab" placeholder="Nama lengkap penanggung jawab" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Institusi</label>
+                        <input type="email" id="email" name="email" placeholder="email@student.uniska-mab.ac.id" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</label>
+                        <input type="text" id="whatsapp" name="whatsapp" placeholder="0812-3456-7890" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jumlah_peserta"><i class="fas fa-users"></i> Jumlah Peserta</label>
+                        <input type="number" id="jumlah_peserta" name="jumlah_peserta" min="1" max="30" placeholder="Maks. 30 orang" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tanggal_kunjungan"><i class="fas fa-calendar-alt"></i> Tanggal Kunjungan</label>
+                        <input type="date" id="tanggal_kunjungan" name="tanggal_kunjungan" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="keperluan"><i class="fas fa-clipboard-list"></i> Tujuan Kunjungan</label>
+                    <select id="tujuan" name="tujuan" required>
+                        <option value="" disabled selected>Pilih tujuan kunjungan</option>
+                        <option value="penelitian">Penelitian/Tugas Akhir</option>
+                        <option value="praktikum">Praktikum Mata Kuliah</option>
+                        <option value="workshop">Workshop/Pelatihan</option>
+                        <option value="studi_banding">Studi Banding</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="keperluan"><i class="fas fa-file-alt"></i> Rincian Kegiatan</label>
+                    <textarea id="keperluan" name="keperluan" placeholder="Jelaskan secara detail kegiatan yang akan dilakukan di lab (software yang digunakan, durasi, kebutuhan khusus, dll)..." rows="4" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="persetujuan" name="persetujuan" required>
+                        <span>Saya menyetujui bahwa kunjungan ini bersifat akademik dan akan mematuhi semua peraturan laboratorium</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Ajukan Permohonan
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <div class="logo-image-container">
+                <img src="Logo-uniska.png" alt="Logo UNISKA MAB" class="logo-image">
+            </div>
+            <div class="logo-text">
+                <h3>Universitas Islam Kalimantan <span class="mobile-break"><br></span>Muhammad Arsyad Al Banjari</h3>
+                <p class="logo-subtitle">Laboratorium Komputer</p>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#profil" class="nav-link"><i class="fas fa-info-circle"></i> Profil</a></li>
+            <li><a href="#fasilitas" class="nav-link"><i class="fas fa-desktop"></i> Fasilitas</a></li>
+            <li><a href="#alur" class="nav-link"><i class="fas fa-list-ol"></i> Alur</a></li>
+            <li><a href="#" class="nav-link" onclick="bukaForm()"><i class="fas fa-edit"></i> Form</a></li>
+        </ul>
+        
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="highlight">Sistem Kunjungan Lab</span><br>
+            Laboratorium Komputer<br>
+            UNISKA MAB
+        </h1>
+        <p class="hero-subtitle">Layanan kunjungan akademik eksklusif untuk mahasiswa UNISKA dan perguruan tinggi lain</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="bukaForm()">
+                <i class="fas fa-calendar-plus"></i> Ajukan Kunjungan
+            </button>
+            <a href="#persyaratan" class="btn-secondary">
+                <i class="fas fa-list-check"></i> Lihat Persyaratan
+            </a>
+        </div>
+    </div>
+    
+    <div class="scroll-indicator">
+        <a href="#profil"><i class="fas fa-chevron-down"></i></a>
+    </div>
+</section>
+
+<!-- Profile Section -->
+<section id="profil" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-graduation-cap"></i> Profil Laboratorium</h2>
+            <div class="underline"></div>
+        </div>
+        
+       <div class="profile-content">
+            <div class="profile-image">
+                <div class="image-container">
+                    <img src="Lab-Kom.jpeg" 
+                         alt="Laboratorium Komputer UNISKA MAB" 
+                         class="lab-image">
+                </div>
+            </div>
+            <div class="profile-text">
+                <p>
+                    <strong>Lab Komputer UNISKA MAB</strong> merupakan fasilitas pendukung pendidikan tinggi yang dilengkapi dengan teknologi terkini untuk mendukung kegiatan akademik dan penelitian. 
+                </p>
+                <p>
+                    Laboratorium kami secara eksklusif melayani <strong>komunitas akademik</strong> termasuk mahasiswa UNISKA, mahasiswa perguruan tinggi lain, peneliti, dan organisasi kemahasiswaan untuk kegiatan yang bersifat akademik dan penelitian.
+                </p>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <h3>50+</h3>
+                        <p>Komputer Aktif</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Mahasiswa</h3>
+                        <p>Prioritas Layanan</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Support Teknis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Persyaratan Section -->
+<section id="persyaratan" class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-clipboard-check"></i> Persyaratan Kunjungan</h2>
+            <div class="underline"></div>
+            <p class="section-subtitle">Khusus untuk komunitas akademik perguruan tinggi</p>
+        </div>
+        
+        <div class="requirements-container">
+            <div class="requirement-card">
+                <div class="requirement-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Peserta</h3>
+                <ul>
+                    <li>Mahasiswa UNISKA MAB (semua fakultas)</li>
+                    <li>Mahasiswa perguruan tinggi lain</li>
+                    <li>Organisasi kemahasiswaan</li>
+                    <li>Peneliti/Dosen</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-card">
+                <div class="requirement-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h3>Dokumen</h3>
+                <ul>
+                    <li>KTM/Kartu Mahasiswa aktif</li>
+                    <li>Surat pengantar dari prodi/fakultas</li>
+                    <li>Proposal kegiatan (jika penelitian)</li>
+                    <li>Identitas lengkap penanggung jawab</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-card">
+                <div class="requirement-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Ketentuan</h3>
+                <ul>
+                    <li>Maksimal 30 orang per sesi</li>
+                    <li>Minimal pengajuan 3 hari sebelumnya</li>
+                    <li>Kegiatan bersifat akademik</li>
+                    <li>Mematuhi aturan lab</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h4><i class="fas fa-info-circle"></i> Informasi Penting</h4>
+            <p>Kunjungan diperuntukkan <strong>hanya untuk kegiatan akademik</strong> seperti penelitian, praktikum, workshop, dan studi banding. Tidak melayani kunjungan dari sekolah menengah/sederajat.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities Section -->
+<section id="fasilitas" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-tools"></i> Fasilitas Laboratorium</h2>
+            <div class="underline"></div>
+            <p class="section-subtitle">Dilengkapi dengan perangkat dan software untuk kebutuhan akademik</p>
+        </div>
+        
+        <div class="facility-grid">
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <h3>50+ Unit Komputer</h3>
+                <p>PC dengan spesifikasi tinggi: Intel Core i5/i7, RAM 8-16GB, SSD</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Software Akademik</h3>
+                <p>Visual Studio, MATLAB, SPSS, AutoCAD, Adobe Creative Suite, dll</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <h3>Internet Research</h3>
+                <p>Koneksi internet high-speed untuk riset dan akses jurnal online</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-projector"></i>
+                </div>
+                <h3>Proyektor & Audio</h3>
+                <p>Proyektor HD dengan sound system untuk presentasi akademik</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Literatur Digital</h3>
+                <p>Akses ke e-journal, e-book, dan database akademik kampus</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Pendampingan</h3>
+                <p>Didampingi oleh asisten lab yang kompeten di bidangnya</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Flow Section -->
+<section id="alur" class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-road"></i> Alur Pengajuan</h2>
+            <div class="underline"></div>
+            <p class="section-subtitle">Proses pengajuan kunjungan akademik</p>
+        </div>
+        
+        <div class="flow-container">
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3><i class="fas fa-edit"></i> Isi Formulir Online</h3>
+                    <p>Lengkapi formulir dengan data akademik dan tujuan kunjungan</p>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3><i class="fas fa-file-upload"></i> Upload Dokumen</h3>
+                    <p>Unggah KTM dan surat pengantar melalui email konfirmasi</p>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3><i class="fas fa-check-circle"></i> Verifikasi Admin</h3>
+                    <p>Verifikasi data akademik dan kelengkapan dokumen (1-2 hari kerja)</p>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3><i class="fas fa-calendar-alt"></i> Penjadwalan</h3>
+                    <p>Penentuan jadwal berdasarkan ketersediaan lab</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-box">
+            <h3>Mahasiswa UNISKA & Perguruan Tinggi Lain</h3>
+            <p>Ajukan kunjungan akademik Anda sekarang untuk mendukung penelitian dan pembelajaran</p>
+            <button class="btn-primary" onclick="bukaForm()">
+                <i class="fas fa-paper-plane"></i> Ajukan Kunjungan Akademik
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <div class="footer-logo">
+                <div class="footer-logo-img">
+                    <img src="Logo-uniska.png" alt="Logo UNISKA MAB" class="footer-logo-image">
+                </div>
+                <div>
+                    <h3>UNISKA MAB</h3>
+                    <p>Laboratorium Komputer - Layanan Akademik</p>
+                </div>
+            </div>
+            <p class="footer-about">
+                Laboratorium komputer eksklusif untuk mendukung kegiatan akademik, penelitian, dan pengembangan mahasiswa perguruan tinggi.
+            </p>
+            <div class="social-icons">
+                <a href="https://instagram.com/unsika_mab" target="_blank" rel="noopener noreferrer" title="Instagram UNISKA MAB">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com/UNISKAMAB" target="_blank" rel="noopener noreferrer" title="Facebook UNISKA MAB">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://youtube.com/@UNISKAMAB" target="_blank" rel="noopener noreferrer" title="YouTube UNISKA MAB">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="mailto:labkomputer@uniska-mab.ac.id" title="Email Lab Komputer">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Kontak Akademik</h4>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Berangas Timur, Handil Bakti, Kec Alalak</p>
+                <p><i class="fas fa-building"></i> Gedung Fakultas Teknologi Informasi</p>
+                <p><i class="fas fa-envelope"></i> 
+                    <a href="mailto:labkomputer@uniska-mab.ac.id" class="email-link">
+                        labkomputer@uniska-mab.ac.id
+                    </a>
+                </p>
+                <p><i class="fas fa-phone"></i> (0511) 330-5432 (Ext. Lab)</p>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Jam Layanan Akademik</h4>
+            <div class="hours-info">
+                <p><strong>Senin - Kamis:</strong> 08:00 - 20:00 Wita</p>
+                <p><strong>Jumat:</strong> 08:00 - 16:00 Wita</p>
+                <p><strong>Sabtu:</strong> 09:00 - 15:00 Wita</p>
+                <p><strong>Minggu:</strong> Tutup (kecuali penelitian khusus)</p>
+                <p class="note"><em>*Prioritas untuk mahasiswa UNISKA</em></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© <span class="current-year">2026</span> UNISKA MAB - Laboratorium Komputer. Layanan Akademik Eksklusif.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
